@@ -8,9 +8,9 @@ function again(){up();[120,500,1500].forEach(function(t){setTimeout(up,t)})}
 function down(){off=true;L.forEach(function(c){if(c.state==='running'){try{var p=c.suspend();p&&p.then&&p.then(function(){if(!off)up()},function(){})}catch(e){}}})}
 document.addEventListener('visibilitychange',function(){document.hidden?down():again()});
 window.addEventListener('pagehide',down);window.addEventListener('pageshow',again);window.addEventListener('focus',again);document.addEventListener('resume',again);
-['pointerdown','pointerup','touchstart','touchend','mousedown','keydown','click'].forEach(function(e){window.addEventListener(e,up,{capture:true,passive:true})})})()</script><!--old-browser--><script>(function(){var ok=false;try{ok=WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))}catch(e){}if(ok)return;
+['pointerdown','pointerup','touchstart','touchend','mousedown','keydown','click'].forEach(function(e){window.addEventListener(e,up,{capture:true,passive:true})})})()</script><!--old-browser--><script>(function(){var ok=false;try{ok=WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,5,3,1,0,1,10,25,1,23,0,65,0,65,0,65,0,252,11,0,67,0,0,0,0,252,0,26,6,64,25,11,11]))}catch(e){}if(ok)return;
 document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:97;display:flex;justify-content:center;align-items:center;background:#2b1a24;color:#fff4dc;font:18px/1.5 sans-serif;text-align:center;padding:24px';
-d.textContent='This browser is too old to run the game. Please update it, then reload. On iPhone and iPad you need iOS 16.4 or later.';document.body.appendChild(d)})})()</script>
+d.textContent='This browser is too old to run the game. Please update it, then reload. On iPhone and iPad you need iOS 15.2 or later.';document.body.appendChild(d)})})()</script>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Do It Right!</title>
@@ -121,7 +121,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":24075068,"index.wasm":22436643},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":22654572,"index.wasm":22332266},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

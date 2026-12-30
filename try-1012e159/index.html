@@ -21,7 +21,7 @@ var gl=null;try{gl=document.createElement('canvas').getContext('webgl2')}catch(e
 if(!gl||!window.crypto||!crypto.subtle)return stop(['This browser cannot run the game. Open the link in Safari or Chrome.','Trình duyệt này không chạy được game. Hãy mở link bằng Safari hoặc Chrome.']);
 var x=gl.getExtension('WEBGL_lose_context');x&&x.loseContext();
 var ios=/ OS (\d+)[_.](\d+)/.exec(navigator.userAgent),ver=ios?' (iOS '+ios[1]+'.'+ios[2]+')':'';
-if(!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11])))return stop(['This browser is too old for the game'+ver+'. On iPhone, update to iOS 16.4 or later in Settings > General > Software Update, then open the link again.','Trình duyệt này quá cũ để chạy game'+ver+'. Trên iPhone, vào Cài đặt > Cài đặt chung > Cập nhật phần mềm, lên iOS 16.4 trở lên rồi mở lại link.']);
+if(!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,5,3,1,0,1,10,25,1,23,0,65,0,65,0,65,0,252,11,0,67,0,0,0,0,252,0,26,6,64,25,11,11])))return stop(['This browser is too old for the game'+ver+'. On iPhone, update to iOS 15.2 or later in Settings > General > Software Update, then open the link again.','Trình duyệt này quá cũ để chạy game'+ver+'. Trên iPhone, vào Cài đặt > Cài đặt chung > Cập nhật phần mềm, lên iOS 15.2 trở lên rồi mở lại link.']);
 function oops(m){if(document.getElementById('status'))say('Error / Lỗi: '+String(m).slice(0,160)+ver)}
 window.addEventListener('unhandledrejection',function(e){oops(e.reason&&e.reason.message||e.reason)});window.addEventListener('error',function(e){e.message&&oops(e.message)});
 setTimeout(function(){if(document.getElementById('status')&&!box&&(!line||!line.textContent))say('Still starting… If nothing happens, send us a screenshot. / Vẫn đang mở… Nếu đứng lâu, chụp màn hình gửi lại.'+ver)},45000);
@@ -29,7 +29,7 @@ var raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=='),functio
 function say(t){ready(function(){if(!line){line=document.createElement('div');line.style.cssText='position:fixed;left:0;right:0;bottom:4%;z-index:98;text-align:center;color:#fff4dc;font:16px sans-serif;pointer-events:none';document.body.appendChild(line)}line.textContent=t})}
 function pull(f,main,n){return real(f).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);if(!main||!r.body||!r.body.getReader)return r.arrayBuffer();
 var R=r.body.getReader(),P=[],got=0;return R.read().then(function next(q){if(q.done){var o=new Uint8Array(got),p=0;P.forEach(function(c){o.set(c,p);p+=c.length});return o.buffer}
-P.push(q.value);got+=q.value.length;say('Loading / Đang tải '+Math.min(99,Math.round(got/13967368*100))+'%');return R.read().then(next)})})
+P.push(q.value);got+=q.value.length;say('Loading / Đang tải '+Math.min(99,Math.round(got/13959448*100))+'%');return R.read().then(next)})})
 .catch(function(e){if(n>0){if(main)say('Slow network, trying again… / Mạng yếu, đang thử lại…');return new Promise(function(y){setTimeout(y,1500)}).then(function(){return pull(f,main,n-1)})}e.net=true;throw e})}
 window.fetch=function(u,o){var n=/(index|more)\.pck(\?|$)/.exec(String(u&&u.url||u));if(!n)return real(u,o);var main=n[1]==='index';
 return pull(n[1]+'.bin',main,3).then(function(b){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']).then(function(K){return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},K,new Uint8Array(b,12))})})
@@ -44,9 +44,9 @@ function again(){up();[120,500,1500].forEach(function(t){setTimeout(up,t)})}
 function down(){off=true;L.forEach(function(c){if(c.state==='running'){try{var p=c.suspend();p&&p.then&&p.then(function(){if(!off)up()},function(){})}catch(e){}}})}
 document.addEventListener('visibilitychange',function(){document.hidden?down():again()});
 window.addEventListener('pagehide',down);window.addEventListener('pageshow',again);window.addEventListener('focus',again);document.addEventListener('resume',again);
-['pointerdown','pointerup','touchstart','touchend','mousedown','keydown','click'].forEach(function(e){window.addEventListener(e,up,{capture:true,passive:true})})})()</script><!--old-browser--><script>(function(){var ok=false;try{ok=WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))}catch(e){}if(ok)return;
+['pointerdown','pointerup','touchstart','touchend','mousedown','keydown','click'].forEach(function(e){window.addEventListener(e,up,{capture:true,passive:true})})})()</script><!--old-browser--><script>(function(){var ok=false;try{ok=WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,5,3,1,0,1,10,25,1,23,0,65,0,65,0,65,0,252,11,0,67,0,0,0,0,252,0,26,6,64,25,11,11]))}catch(e){}if(ok)return;
 document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:97;display:flex;justify-content:center;align-items:center;background:#2b1a24;color:#fff4dc;font:18px/1.5 sans-serif;text-align:center;padding:24px';
-d.textContent='This browser is too old to run the game. Please update it, then reload. On iPhone and iPad you need iOS 16.4 or later.';document.body.appendChild(d)})})()</script>
+d.textContent='This browser is too old to run the game. Please update it, then reload. On iPhone and iPad you need iOS 15.2 or later.';document.body.appendChild(d)})})()</script>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Do It Right!</title>
@@ -157,7 +157,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":13967340,"index.wasm":22436643},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":13959420,"index.wasm":22332266},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
