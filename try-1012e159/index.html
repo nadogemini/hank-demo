@@ -29,7 +29,7 @@ var raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=='),functio
 function say(t){ready(function(){if(!line){line=document.createElement('div');line.style.cssText='position:fixed;left:0;right:0;bottom:4%;z-index:98;text-align:center;color:#fff4dc;font:16px sans-serif;pointer-events:none';document.body.appendChild(line)}line.textContent=t})}
 function pull(f,main,n){return real(f).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);if(!main||!r.body||!r.body.getReader)return r.arrayBuffer();
 var R=r.body.getReader(),P=[],got=0;return R.read().then(function next(q){if(q.done){var o=new Uint8Array(got),p=0;P.forEach(function(c){o.set(c,p);p+=c.length});return o.buffer}
-P.push(q.value);got+=q.value.length;say('Loading / Đang tải '+Math.min(99,Math.round(got/13959896*100))+'%');return R.read().then(next)})})
+P.push(q.value);got+=q.value.length;say('Loading / Đang tải '+Math.min(99,Math.round(got/15968360*100))+'%');return R.read().then(next)})})
 .catch(function(e){if(n>0){if(main)say('Slow network, trying again… / Mạng yếu, đang thử lại…');return new Promise(function(y){setTimeout(y,1500)}).then(function(){return pull(f,main,n-1)})}e.net=true;throw e})}
 window.fetch=function(u,o){var n=/(index|more)\.pck(\?|$)/.exec(String(u&&u.url||u));if(!n)return real(u,o);var main=n[1]==='index';
 return pull(n[1]+'.bin',main,3).then(function(b){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']).then(function(K){return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},K,new Uint8Array(b,12))})})
@@ -157,7 +157,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":13959868,"index.wasm":22332266},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15968332,"index.wasm":22332266},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
